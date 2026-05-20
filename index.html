@@ -1,11 +1,1319 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>haorenxi's BloG</title>
-</head>
-<body>
-    <P>Welcome to haorenxi's Blog!</P>
-</body>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgileX 工程知识库</title>
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: rgba(15, 23, 42, 0.08);
+        --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        --shadow-soft: 0 10px 26px rgba(15, 23, 42, 0.08);
+        --radius: 14px;
+        --primary: #2f5bd6;
+        --primary-700: #244cb8;
+        --primary-200: rgba(47, 91, 214, 0.14);
+        --chip: rgba(15, 23, 42, 0.06);
+        --chip-hover: rgba(15, 23, 42, 0.09);
+        --success: #22c55e;
+        --danger: #ef4444;
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft Yahei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      .container {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 240px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #1e3a8a, #2563eb);
+        box-shadow: 0 10px 22px rgba(37, 99, 235, 0.26);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      .brand-text strong {
+        font-size: 14px;
+        letter-spacing: 0.2px;
+      }
+
+      .brand-text span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        overflow: auto;
+        scrollbar-width: none;
+      }
+
+      .nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav a {
+        padding: 8px 10px;
+        border-radius: 10px;
+        color: #0f172a;
+        opacity: 0.86;
+        white-space: nowrap;
+      }
+
+      .nav a:hover {
+        background: rgba(15, 23, 42, 0.06);
+        opacity: 1;
+      }
+
+      .nav a.is-active {
+        background: rgba(47, 91, 214, 0.12);
+        color: var(--primary-700);
+        opacity: 1;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 260px;
+        justify-content: flex-end;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.9);
+        color: rgba(15, 23, 42, 0.84);
+      }
+
+      .btn-primary {
+        border: 0;
+        background: var(--primary);
+        color: #fff;
+        padding: 0 14px;
+        height: 36px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 12px 26px rgba(47, 91, 214, 0.22);
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-700);
+      }
+
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, #e9efff, #bfd0ff);
+        border: 1px solid rgba(47, 91, 214, 0.18);
+        display: grid;
+        place-items: center;
+        color: #1e3a8a;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 36px 0 22px;
+      }
+
+      .hero-panel {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: radial-gradient(1200px 300px at 50% -10%, rgba(255, 255, 255, 0.32), transparent 65%),
+          linear-gradient(180deg, #5a72a6 0%, #3b5fba 46%, #2d4ea6 100%);
+      }
+
+      .hero-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(900px 280px at 18% 20%, rgba(255, 255, 255, 0.24), transparent 70%),
+          radial-gradient(900px 280px at 78% 18%, rgba(255, 255, 255, 0.16), transparent 62%);
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        padding: 44px 24px 30px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.95);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: 38px;
+        letter-spacing: 1px;
+      }
+
+      .hero-subtitle {
+        margin: 12px 0 0;
+        opacity: 0.88;
+        font-size: 14px;
+      }
+
+      .search {
+        margin: 20px auto 0;
+        max-width: 650px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .search-box {
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 12px;
+      }
+
+      .search-box input {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        outline: none;
+        color: rgba(15, 23, 42, 0.9);
+      }
+
+      .search-btn {
+        height: 44px;
+        padding: 0 18px;
+        border-radius: 12px;
+        border: 0;
+        background: rgba(47, 91, 214, 0.95);
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+      }
+
+      .search-btn:hover {
+        background: rgba(36, 76, 184, 0.98);
+      }
+
+      .toolbar {
+        margin-top: -18px;
+      }
+
+      .toolbar-panel {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 10px;
+        background: rgba(15, 23, 42, 0.03);
+      }
+
+      .tab {
+        border: 1px solid transparent;
+        background: transparent;
+        height: 44px;
+        border-radius: 12px;
+        cursor: pointer;
+        color: rgba(15, 23, 42, 0.78);
+        font-weight: 650;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .tab span {
+        font-weight: 600;
+        color: rgba(15, 23, 42, 0.46);
+      }
+
+      .tab.is-active {
+        background: #ffffff;
+        border-color: rgba(47, 91, 214, 0.22);
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.07);
+        color: rgba(15, 23, 42, 0.92);
+      }
+
+      .filters {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        flex-wrap: wrap;
+      }
+
+      .filters-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filters-label {
+        color: rgba(15, 23, 42, 0.56);
+        font-size: 12px;
+        margin-right: 6px;
+      }
+
+      .chip {
+        border: 1px solid transparent;
+        background: var(--chip);
+        color: rgba(15, 23, 42, 0.74);
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+      }
+
+      .chip:hover {
+        background: var(--chip-hover);
+      }
+
+      .chip.is-active {
+        background: var(--primary-200);
+        border-color: rgba(47, 91, 214, 0.22);
+        color: var(--primary-700);
+      }
+
+      .filters-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .select {
+        height: 34px;
+        border-radius: 999px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: rgba(15, 23, 42, 0.74);
+        outline: none;
+        cursor: pointer;
+      }
+
+      .summary {
+        padding: 10px 16px 0;
+        font-size: 12px;
+        color: rgba(15, 23, 42, 0.58);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.14);
+        color: rgba(21, 128, 61, 1);
+        font-weight: 650;
+      }
+
+      .content {
+        padding: 18px 0 64px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+        display: flex;
+        flex-direction: column;
+        min-height: 318px;
+      }
+
+      .card-media {
+        position: relative;
+        background: rgba(15, 23, 42, 0.03);
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .fav {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.86);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+      }
+
+      .fav svg {
+        width: 18px;
+        height: 18px;
+        fill: transparent;
+        stroke: rgba(15, 23, 42, 0.72);
+        stroke-width: 1.6;
+      }
+
+      .fav.is-active svg {
+        fill: rgba(239, 68, 68, 0.98);
+        stroke: rgba(239, 68, 68, 0.98);
+      }
+
+      .card-body {
+        padding: 14px 14px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: 0.2px;
+      }
+
+      .card-desc {
+        margin: 0;
+        color: rgba(15, 23, 42, 0.62);
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+
+      .meta-row {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .tags {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        font-size: 11px;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.05);
+        color: rgba(15, 23, 42, 0.64);
+        border: 1px solid rgba(15, 23, 42, 0.06);
+      }
+
+      .stats {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(15, 23, 42, 0.52);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .stat svg {
+        width: 14px;
+        height: 14px;
+        opacity: 0.85;
+      }
+
+      .empty {
+        padding: 46px 0 28px;
+        text-align: center;
+        color: rgba(15, 23, 42, 0.62);
+      }
+
+      .floatbar {
+        position: fixed;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: grid;
+        gap: 12px;
+        z-index: 40;
+      }
+
+      .floatbtn {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      .floatbtn:hover {
+        background: #fff;
+      }
+
+      .floatbtn svg {
+        width: 18px;
+        height: 18px;
+        color: rgba(15, 23, 42, 0.72);
+      }
+
+      @media (max-width: 980px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .brand {
+          min-width: 200px;
+        }
+
+        .actions {
+          min-width: auto;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          display: none;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .tabs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero-title {
+          font-size: 30px;
+        }
+
+        .search {
+          grid-template-columns: 1fr;
+        }
+
+        .floatbar {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <div class="topbar-inner">
+          <a class="brand" href="#">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 7.6V5.4C7 4.6268 7.6268 4 8.4 4H15.6C16.3732 4 17 4.6268 17 5.4V7.6"
+                  stroke="white"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M6.5 8.5H17.5C18.6046 8.5 19.5 9.3954 19.5 10.5V16.8C19.5 18.4569 18.1569 19.8 16.5 19.8H7.5C5.8431 19.8 4.5 18.4569 4.5 16.8V10.5C4.5 9.3954 5.3954 8.5 6.5 8.5Z"
+                  stroke="white"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M9.2 14.2H14.8"
+                  stroke="white"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <strong>AgileX Knowledge Hub</strong>
+              <span>松灵机器人 · 工程知识库</span>
+            </div>
+          </a>
+
+          <nav class="nav" aria-label="主导航">
+            <a class="is-active" href="#" data-nav="projects">项目</a>
+            <a href="#" data-nav="research">研究</a>
+            <a href="#" data-nav="news">新闻</a>
+            <a href="#" data-nav="community">社区</a>
+            <a href="#" data-nav="vendors">供应商</a>
+            <a href="#" data-nav="cases">应用案例</a>
+            <a href="#" data-nav="glossary">术语表</a>
+            <a href="#" data-nav="more">更多</a>
+          </nav>
+
+          <div class="actions">
+            <button class="btn-primary" type="button" id="suggestBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z"
+                  stroke="white"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M12 7V13"
+                  stroke="white"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M12 16.2H12.01"
+                  stroke="white"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+              建议
+            </button>
+            <span class="pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 21C16.9706 21 21 16.9706 21 12C21 7.0294 16.9706 3 12 3C7.0294 3 3 7.0294 3 12C3 16.9706 7.0294 21 12 21Z"
+                  stroke="rgba(15,23,42,0.7)"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M3.9 9.5H20.1"
+                  stroke="rgba(15,23,42,0.7)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M3.9 14.5H20.1"
+                  stroke="rgba(15,23,42,0.7)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              CN
+            </span>
+            <div class="avatar" title="Xinyu">X</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-content">
+            <h1 class="hero-title">工程知识库</h1>
+            <p class="hero-subtitle">围绕松灵机器人 AgileX：开源项目、科研论文、学习路径推荐与公司产品的一站式聚合</p>
+            <div class="search" role="search">
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M10.5 18.5C14.9183 18.5 18.5 14.9183 18.5 10.5C18.5 6.0817 14.9183 2.5 10.5 2.5C6.0817 2.5 2.5 6.0817 2.5 10.5C2.5 14.9183 6.0817 18.5 10.5 18.5Z"
+                    stroke="rgba(15,23,42,0.62)"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M16.6 16.6L21.5 21.5"
+                    stroke="rgba(15,23,42,0.62)"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <input id="q" type="search" placeholder="按名称、关键词、标签搜索…" autocomplete="off" />
+              </div>
+              <button class="search-btn" type="button" id="searchBtn">搜索</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="container">
+        <div class="toolbar-panel">
+          <div class="tabs" role="tablist" aria-label="能力分类">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-category="oss">
+              开源项目 <span id="count-oss">0</span>
+            </button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="papers">
+              科研论文 <span id="count-papers">0</span>
+            </button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="paths">
+              学习路径 <span id="count-paths">0</span>
+            </button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="products">
+              公司产品 <span id="count-products">0</span>
+            </button>
+          </div>
+
+          <div class="filters">
+            <div class="filters-left">
+              <span class="filters-label">筛选:</span>
+              <button class="chip is-active" type="button" data-tag="全部">全部</button>
+              <button class="chip" type="button" data-tag="ROS2">ROS2</button>
+              <button class="chip" type="button" data-tag="SLAM">SLAM</button>
+              <button class="chip" type="button" data-tag="导航">导航</button>
+              <button class="chip" type="button" data-tag="仿真">仿真</button>
+              <button class="chip" type="button" data-tag="机械臂">机械臂</button>
+              <button class="chip" type="button" data-tag="论文">论文</button>
+              <button class="chip" type="button" data-tag="产品">产品</button>
+            </div>
+
+            <div class="filters-right">
+              <span class="filters-label">排序:</span>
+              <select class="select" id="sortSelect" aria-label="排序">
+                <option value="recent">最近添加</option>
+                <option value="stars">热度优先</option>
+                <option value="title">按名称</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="summary">
+            <div>
+              当前分类：<strong id="activeCategoryText">开源项目</strong> ·
+              <span id="activeTagText">全部</span> ·
+              共 <strong id="resultCount">0</strong> 条
+            </div>
+            <div class="badge" id="pathHint" style="display: none">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z"
+                  stroke="rgba(21,128,61,1)"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M12 7V12.4L15.2 14.2"
+                  stroke="rgba(21,128,61,1)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              根据你的检索自动推荐学习路径
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content">
+      <div class="container">
+        <div class="grid" id="grid" aria-live="polite"></div>
+        <div class="empty" id="empty" style="display: none">没有找到匹配的内容，请尝试更换关键词或筛选标签。</div>
+      </div>
+    </main>
+
+    <div class="floatbar" aria-label="快捷入口">
+      <button class="floatbtn" type="button" id="floatTop" title="回到顶部">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 4L5 11H9V20H15V11H19L12 4Z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+      <button class="floatbtn" type="button" id="floatChat" title="咨询助手">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M20 3H4C2.9 3 2 3.9 2 5V15C2 16.1 2.9 17 4 17H7V21L12 17H20C21.1 17 22 16.1 22 15V5C22 3.9 21.1 3 20 3Z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+      <button class="floatbtn" type="button" id="floatFavs" title="我的收藏">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <dialog id="modal" style="border: 0; border-radius: 16px; max-width: 560px; width: calc(100% - 28px)">
+      <div
+        style="
+          padding: 18px 16px 14px;
+          background: #fff;
+          border: 1px solid rgba(15, 23, 42, 0.08);
+          border-radius: 16px;
+        "
+      >
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <div>
+            <div style="font-weight: 800; font-size: 16px">提交建议</div>
+            <div style="margin-top: 6px; color: rgba(15, 23, 42, 0.62); font-size: 13px">
+              你可以提交新的开源仓库、论文、学习路径或产品信息，后续可接入审核与发布流程。
+            </div>
+          </div>
+          <button
+            type="button"
+            id="closeModal"
+            style="
+              border: 0;
+              background: rgba(15, 23, 42, 0.06);
+              width: 34px;
+              height: 34px;
+              border-radius: 10px;
+              cursor: pointer;
+            "
+            aria-label="关闭"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div style="margin-top: 14px; display: grid; gap: 10px">
+          <label style="display: grid; gap: 6px; font-size: 12px; color: rgba(15, 23, 42, 0.62)">
+            类型
+            <select
+              id="suggestType"
+              style="
+                height: 40px;
+                border-radius: 12px;
+                border: 1px solid rgba(15, 23, 42, 0.14);
+                padding: 0 12px;
+                outline: none;
+              "
+            >
+              <option value="oss">开源项目</option>
+              <option value="papers">科研论文</option>
+              <option value="paths">学习路径</option>
+              <option value="products">公司产品</option>
+            </select>
+          </label>
+
+          <label style="display: grid; gap: 6px; font-size: 12px; color: rgba(15, 23, 42, 0.62)">
+            标题 / 链接
+            <input
+              id="suggestText"
+              type="text"
+              placeholder="例如：https://github.com/agilexrobotics/xxx 或 论文标题"
+              style="
+                height: 40px;
+                border-radius: 12px;
+                border: 1px solid rgba(15, 23, 42, 0.14);
+                padding: 0 12px;
+                outline: none;
+              "
+            />
+          </label>
+
+          <button
+            type="button"
+            id="submitSuggest"
+            style="
+              height: 42px;
+              border-radius: 12px;
+              border: 0;
+              background: rgba(47, 91, 214, 1);
+              color: #fff;
+              cursor: pointer;
+              font-weight: 700;
+            "
+          >
+            提交
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      const icons = {
+        star: `
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 17.3L6.55 20.2L7.6 14.1L3.2 9.8L9.3 8.9L12 3.4L14.7 8.9L20.8 9.8L16.4 14.1L17.45 20.2L12 17.3Z" fill="currentColor"/>
+          </svg>
+        `,
+        clock: `
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.4771 17.5228 2 12 2C6.4771 2 2 6.4771 2 12C2 17.5228 6.4771 22 12 22Z" fill="currentColor"/>
+            <path d="M12 6.4V12L15.6 14.2" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        `,
+      };
+
+      const img = {
+        hand:
+          "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=highly%20realistic%20photography%2C%20close-up%20robotic%20hand%20reaching%20toward%20a%20human%20hand%2C%20clean%20studio%20background%2C%20soft%20diffused%20lighting%2C%20sharp%20detail%2C%20professional%20product%20photo%2C%20robotics%20technology%2C%20no%20text&image_size=landscape_4_3",
+        dog:
+          "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=highly%20realistic%20product%20photo%20of%20a%20yellow%20and%20black%20quadruped%20robot%20dog%20on%20a%20minimal%20white%20studio%20background%2C%20soft%20shadows%2C%20sharp%20details%2C%20modern%20robotics%2C%20no%20text&image_size=landscape_4_3",
+        humanoid:
+          "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=highly%20realistic%20technical%20presentation%20image%20of%20a%20humanoid%20robot%20standing%20in%20a%20bright%20lab%2C%20subtle%20diagram%20style%20callouts%20without%20text%2C%20clean%20white%20background%2C%20engineering%20feel%2C%20no%20text&image_size=landscape_4_3",
+        rover:
+          "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=highly%20realistic%20outdoor%20photo%20of%20a%20rugged%20mobile%20robot%20platform%20with%20large%20wheels%20driving%20on%20industrial%20concrete%2C%20cinematic%20lighting%2C%20sharp%20detail%2C%20no%20text&image_size=landscape_4_3",
+        lab:
+          "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=highly%20realistic%20research%20laboratory%20scene%2C%20robot%20platform%20surrounded%20by%20sensors%20and%20computers%2C%20cool%20blue%20lighting%2C%20clean%20modern%20lab%2C%20no%20text&image_size=landscape_4_3",
+        paper:
+          "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=highly%20realistic%20flat%20lay%20photo%20of%20an%20academic%20paper%20with%20charts%20and%20equations%2C%20clean%20desk%2C%20blue%20accent%20elements%2C%20soft%20daylight%2C%20no%20readable%20text&image_size=landscape_4_3",
+      };
+
+      const db = [
+        {
+          id: "oss-ugv-stack",
+          category: "oss",
+          title: "AgileX UGV ROS2 Stack",
+          desc: "面向UGV底盘的ROS2驱动与控制示例：里程计、TF树、键盘遥控、导航接口与启动脚本。",
+          tags: ["ROS2", "导航"],
+          stars: 1820,
+          updated: "2026-04-30",
+          cover: img.rover,
+          link: "#",
+        },
+        {
+          id: "oss-slam-toolkit",
+          category: "oss",
+          title: "SLAM Toolkit for AgileX",
+          desc: "适配2D/3D激光雷达的建图与定位工具集：参数模板、地图管理与运行诊断脚本。",
+          tags: ["SLAM", "ROS2"],
+          stars: 1260,
+          updated: "2026-04-18",
+          cover: img.lab,
+          link: "#",
+        },
+        {
+          id: "oss-manipulation-kit",
+          category: "oss",
+          title: "Mobile Manipulation Kit",
+          desc: "移动底盘 + 机械臂的集成Demo：抓取管线、MoveIt配置、示教与任务编排样例。",
+          tags: ["机械臂", "ROS2"],
+          stars: 930,
+          updated: "2026-05-06",
+          cover: img.hand,
+          link: "#",
+        },
+        {
+          id: "papers-sim2real",
+          category: "papers",
+          title: "Sim2Real Transfer for AgileX Platforms",
+          desc: "聚焦仿真到实机迁移：域随机化、传感器噪声建模与部署验证指标体系。",
+          tags: ["论文", "仿真"],
+          stars: 540,
+          updated: "2026-03-22",
+          cover: img.paper,
+          link: "#",
+        },
+        {
+          id: "papers-navigation",
+          category: "papers",
+          title: "Robust Navigation in Dynamic Warehouses",
+          desc: "在动态仓储环境的鲁棒导航：局部避障、代价地图更新策略与实时性优化。",
+          tags: ["论文", "导航"],
+          stars: 760,
+          updated: "2026-04-12",
+          cover: img.humanoid,
+          link: "#",
+        },
+        {
+          id: "papers-multi-robot",
+          category: "papers",
+          title: "Multi-Robot Coordination with UGV Fleets",
+          desc: "基于任务分配与队列控制的多机器人协同框架：路径冲突消解与通信降级策略。",
+          tags: ["论文", "ROS2"],
+          stars: 680,
+          updated: "2026-02-28",
+          cover: img.lab,
+          link: "#",
+        },
+        {
+          id: "paths-ros2-basic",
+          category: "paths",
+          title: "学习路径：ROS2 快速上手（AgileX）",
+          desc: "从零到能跑通底盘：环境搭建 → 驱动启动 → Teleop → 话题与TF → 工程化启动。",
+          tags: ["ROS2"],
+          stars: 0,
+          updated: "2026-05-08",
+          cover: img.rover,
+          link: "#",
+        },
+        {
+          id: "paths-slam",
+          category: "paths",
+          title: "学习路径：SLAM 与定位",
+          desc: "激光/视觉SLAM选型、参数调优、回环与地图管理；配套数据集与评测方法。",
+          tags: ["SLAM", "仿真"],
+          stars: 0,
+          updated: "2026-04-02",
+          cover: img.dog,
+          link: "#",
+        },
+        {
+          id: "paths-manipulation",
+          category: "paths",
+          title: "学习路径：移动操作（底盘+机械臂）",
+          desc: "从MoveIt配置到抓取任务：规划场景、标定、视觉引导、任务状态机与部署实践。",
+          tags: ["机械臂", "ROS2"],
+          stars: 0,
+          updated: "2026-03-10",
+          cover: img.hand,
+          link: "#",
+        },
+        {
+          id: "products-scout",
+          category: "products",
+          title: "产品：SCOUT 系列移动底盘",
+          desc: "面向科研与工业场景的通用UGV平台：可靠底盘、丰富接口、可扩展载荷方案。",
+          tags: ["产品"],
+          stars: 0,
+          updated: "2026-05-01",
+          cover: img.rover,
+          link: "#",
+        },
+        {
+          id: "products-hunter",
+          category: "products",
+          title: "产品：HUNTER 系列越野底盘",
+          desc: "复杂地形穿越能力与高载荷平台，支持多传感器融合与户外巡检应用集成。",
+          tags: ["产品", "导航"],
+          stars: 0,
+          updated: "2026-04-20",
+          cover: img.lab,
+          link: "#",
+        },
+        {
+          id: "products-algo-kit",
+          category: "products",
+          title: "产品：算法与工具链服务包",
+          desc: "包含部署模板、运维监控、参数管理与故障定位工具，提升工程交付效率。",
+          tags: ["产品", "ROS2"],
+          stars: 0,
+          updated: "2026-03-29",
+          cover: img.paper,
+          link: "#",
+        },
+      ];
+
+      const state = {
+        category: "oss",
+        tag: "全部",
+        q: "",
+        sort: "recent",
+        favs: new Set(JSON.parse(localStorage.getItem("agx_favs") || "[]")),
+        favMode: false,
+      };
+
+      const el = {
+        tabs: Array.from(document.querySelectorAll(".tab")),
+        chips: Array.from(document.querySelectorAll(".chip")),
+        grid: document.getElementById("grid"),
+        empty: document.getElementById("empty"),
+        q: document.getElementById("q"),
+        searchBtn: document.getElementById("searchBtn"),
+        sort: document.getElementById("sortSelect"),
+        activeCategoryText: document.getElementById("activeCategoryText"),
+        activeTagText: document.getElementById("activeTagText"),
+        resultCount: document.getElementById("resultCount"),
+        counts: {
+          oss: document.getElementById("count-oss"),
+          papers: document.getElementById("count-papers"),
+          paths: document.getElementById("count-paths"),
+          products: document.getElementById("count-products"),
+        },
+        pathHint: document.getElementById("pathHint"),
+        floatTop: document.getElementById("floatTop"),
+        floatChat: document.getElementById("floatChat"),
+        floatFavs: document.getElementById("floatFavs"),
+        suggestBtn: document.getElementById("suggestBtn"),
+        modal: document.getElementById("modal"),
+        closeModal: document.getElementById("closeModal"),
+        submitSuggest: document.getElementById("submitSuggest"),
+        suggestType: document.getElementById("suggestType"),
+        suggestText: document.getElementById("suggestText"),
+      };
+
+      function persistFavs() {
+        localStorage.setItem("agx_favs", JSON.stringify(Array.from(state.favs)));
+      }
+
+      function updateCounts() {
+        const counts = { oss: 0, papers: 0, paths: 0, products: 0 };
+        db.forEach((x) => (counts[x.category] += 1));
+        Object.entries(counts).forEach(([k, v]) => (el.counts[k].textContent = `(${v})`));
+      }
+
+      function formatStars(n) {
+        if (!n) return "0";
+        if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+        return `${n}`;
+      }
+
+      function categoryLabel(c) {
+        if (c === "oss") return "开源项目";
+        if (c === "papers") return "科研论文";
+        if (c === "paths") return "学习路径";
+        return "公司产品";
+      }
+
+      function withinTags(item) {
+        if (state.tag === "全部") return true;
+        return item.tags.includes(state.tag);
+      }
+
+      function withinQuery(item) {
+        const q = state.q.trim().toLowerCase();
+        if (!q) return true;
+        const hay = `${item.title} ${item.desc} ${item.tags.join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      }
+
+      function withinFavMode(item) {
+        if (!state.favMode) return true;
+        return state.favs.has(item.id);
+      }
+
+      function sortItems(items) {
+        if (state.sort === "stars") {
+          return items.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0));
+        }
+        if (state.sort === "title") {
+          return items.slice().sort((a, b) => a.title.localeCompare(b.title, "zh-CN"));
+        }
+        return items.slice().sort((a, b) => b.updated.localeCompare(a.updated));
+      }
+
+      function render() {
+        el.activeCategoryText.textContent = categoryLabel(state.category);
+        el.activeTagText.textContent = state.favMode ? "我的收藏" : state.tag;
+        el.pathHint.style.display = state.category === "paths" && (state.q.trim() || state.tag !== "全部") ? "" : "none";
+
+        const base = db.filter((x) => x.category === state.category);
+        const filtered = sortItems(base.filter((x) => withinTags(x) && withinQuery(x) && withinFavMode(x)));
+
+        el.resultCount.textContent = `${filtered.length}`;
+        el.grid.innerHTML = filtered.map(cardHtml).join("");
+        el.empty.style.display = filtered.length ? "none" : "";
+
+        el.grid.querySelectorAll("[data-fav]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-fav");
+            if (!id) return;
+            if (state.favs.has(id)) state.favs.delete(id);
+            else state.favs.add(id);
+            persistFavs();
+            render();
+          });
+        });
+      }
+
+      function cardHtml(item) {
+        const isFav = state.favs.has(item.id);
+        const tags = item.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+        const stars =
+          item.category === "oss" ? `<span class="stat">${icons.star}<span>${formatStars(item.stars)}</span></span>` : "";
+        const updated = `<span class="stat">${icons.clock}<span>${escapeHtml(item.updated)}</span></span>`;
+
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img alt="${escapeHtml(item.title)}" src="${item.cover}" loading="lazy" />
+              <button class="fav ${isFav ? "is-active" : ""}" type="button" data-fav="${escapeHtml(item.id)}" aria-label="收藏">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p class="card-desc">${escapeHtml(item.desc)}</p>
+              <div class="meta-row">
+                <div class="tags">${tags}</div>
+                <div class="stats">${stars}${updated}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function setCategory(category) {
+        state.category = category;
+        state.favMode = false;
+        el.tabs.forEach((t) => {
+          const active = t.getAttribute("data-category") === category;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        render();
+      }
+
+      function setTag(tag) {
+        state.tag = tag;
+        state.favMode = false;
+        el.chips.forEach((c) => c.classList.toggle("is-active", c.getAttribute("data-tag") === tag));
+        render();
+      }
+
+      function applySearch() {
+        state.q = el.q.value;
+        state.favMode = false;
+        render();
+      }
+
+      function initEvents() {
+        el.tabs.forEach((t) => t.addEventListener("click", () => setCategory(t.getAttribute("data-category"))));
+        el.chips.forEach((c) => c.addEventListener("click", () => setTag(c.getAttribute("data-tag"))));
+        el.searchBtn.addEventListener("click", applySearch);
+        el.q.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") applySearch();
+        });
+        el.sort.addEventListener("change", () => {
+          state.sort = el.sort.value;
+          render();
+        });
+        el.floatTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        el.floatChat.addEventListener("click", () => alert("可在此接入对话式检索与学习路径推荐服务（静态页示例）。"));
+        el.floatFavs.addEventListener("click", () => {
+          state.favMode = !state.favMode;
+          if (state.favMode) {
+            el.chips.forEach((c) => c.classList.remove("is-active"));
+          } else {
+            el.chips.forEach((c) => c.classList.toggle("is-active", c.getAttribute("data-tag") === state.tag));
+          }
+          render();
+        });
+        el.suggestBtn.addEventListener("click", () => el.modal.showModal());
+        el.closeModal.addEventListener("click", () => el.modal.close());
+        el.modal.addEventListener("click", (e) => {
+          const rect = el.modal.getBoundingClientRect();
+          const inDialog =
+            rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
+          if (!inDialog) el.modal.close();
+        });
+        el.submitSuggest.addEventListener("click", () => {
+          const type = el.suggestType.value;
+          const text = el.suggestText.value.trim();
+          if (!text) {
+            el.suggestText.focus();
+            return;
+          }
+          alert(`已收到建议（类型：${categoryLabel(type)}）。后续可接入表单落库与审核流程。\n\n${text}`);
+          el.suggestText.value = "";
+          el.modal.close();
+        });
+      }
+
+      updateCounts();
+      initEvents();
+      render();
+    </script>
+  </body>
 </html>
